@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رواقي · Ruwaqi Salla theme</title>
+<meta name="description" content="دليل إعداد قالب رواقي لمتاجر سلة والدعم الفني. Ruwaqi Salla theme setup guide and support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5A47'/%3E%3Cpath d='M9 26V15a7 7 0 0 1 14 0v11' fill='none' stroke='%23E7C46A' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root {
+  --ground: #F4F2EE;
+  --surface: #FFFFFF;
+  --surface-2: #ECE8E1;
+  --ink: #1D1B1A;
+  --ink-soft: #5B5650;
+  --line: #DCD6CC;
+  --emerald: #0F5A47;
+  --emerald-ink: #FFFFFF;
+  --wine: #7E2135;
+  --gold: #B8902F;
+  --gold-soft: #E7C46A;
+  --focus: #0F5A47;
+  --shadow: 0 1px 2px rgba(29, 27, 26, .06), 0 8px 24px rgba(29, 27, 26, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #141615;
+    --surface: #1C1F1E;
+    --surface-2: #242826;
+    --ink: #EEEAE3;
+    --ink-soft: #A9A39A;
+    --line: #333836;
+    --emerald: #3FA383;
+    --emerald-ink: #08130F;
+    --wine: #D2768A;
+    --gold: #D8B25A;
+    --gold-soft: #E7C46A;
+    --focus: #6FC7A8;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #141615;
+  --surface: #1C1F1E;
+  --surface-2: #242826;
+  --ink: #EEEAE3;
+  --ink-soft: #A9A39A;
+  --line: #333836;
+  --emerald: #3FA383;
+  --emerald-ink: #08130F;
+  --wine: #D2768A;
+  --gold: #D8B25A;
+  --gold-soft: #E7C46A;
+  --focus: #6FC7A8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.75 "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+h1, h2, h3 { font-family: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif; font-weight: 700; line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 6vw, 60px); }
+h2 { font-size: clamp(26px, 3.4vw, 36px); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--emerald); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--gold); text-transform: uppercase; }
+[lang="ar"] .eyebrow { letter-spacing: 0; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 22px "Reem Kufi", sans-serif; }
+.mark svg { width: 34px; height: 34px; flex: none; }
+.nav { display: flex; gap: 18px; margin-inline-start: auto; }
+.nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+.nav a:hover { color: var(--ink); }
+.lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 500 14px "IBM Plex Sans Arabic", sans-serif; cursor: pointer; }
+@media (max-width: 820px) { .nav { display: none; } .lang { margin-inline-start: auto; } }
+
+/* hero */
+.hero { padding: 64px 0 40px; }
+.hero .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+@media (max-width: 900px) { .hero .grid { grid-template-columns: 1fr; gap: 36px; } }
+.hero h1 > span > span { color: var(--emerald); }
+.lead { margin-top: 18px; font-size: 19px; color: var(--ink-soft); max-width: 58ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; }
+.btn svg { width: 20px; height: 20px; }
+.btn-main { background: var(--emerald); color: var(--emerald-ink); }
+.btn-main:hover { filter: brightness(1.08); }
+.btn-line { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn-line:hover { border-color: var(--ink-soft); }
+
+/* the arcade: five arches, each holding one thing the theme does */
+.arcade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; }
+.arch {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: 999px 999px 10px 10px; padding: 46px 8px 16px; text-align: center;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  min-height: 170px; font-size: 14px; line-height: 1.45; color: var(--ink);
+}
+.arch:nth-child(2) { min-height: 210px; }
+.arch:nth-child(3) { min-height: 250px; background: var(--emerald); color: var(--emerald-ink); border-color: transparent; }
+.arch:nth-child(4) { min-height: 210px; }
+.arch b { display: block; font: 700 15px "Reem Kufi", sans-serif; margin-bottom: 4px; }
+.arch::before { content: ""; position: absolute; top: 14px; left: 50%; width: 22px; height: 22px; transform: translateX(-50%); border: 2px solid var(--gold); border-bottom: 0; border-radius: 999px 999px 0 0; }
+.arch:nth-child(3)::before { border-color: var(--gold-soft); }
+@media (max-width: 560px) { .arcade { grid-template-columns: repeat(3, 1fr); } .arch:nth-child(4), .arch:nth-child(5) { display: none; } }
+
+/* sections */
+section { padding: 56px 0; }
+.head { display: grid; gap: 10px; margin-bottom: 28px; max-width: 70ch; }
+.head p { color: var(--ink-soft); }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* support */
+.support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) { .support { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.band .card { background: var(--ground); }
+.contact { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+.contact:hover { border-color: var(--emerald); }
+.contact .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--emerald); flex: none; }
+.contact .ic svg { width: 24px; height: 24px; }
+.contact small { display: block; color: var(--ink-soft); font-size: 14px; }
+.contact strong { font-size: 17px; direction: ltr; unicode-bidi: isolate; }
+
+/* steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.steps li::before { content: counter(s); width: 44px; height: 52px; border-radius: 999px 999px 8px 8px; display: grid; place-items: center; padding-top: 6px; background: var(--emerald); color: var(--emerald-ink); font: 700 20px "Reem Kufi", sans-serif; }
+.steps h3 { margin-bottom: 4px; }
+.steps p { color: var(--ink-soft); }
+.path { font-size: 15px; background: var(--surface-2); border-radius: 8px; padding: 2px 8px; color: var(--ink); white-space: nowrap; }
+
+/* settings groups */
+.groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 760px) { .groups { grid-template-columns: 1fr; } }
+.groups h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.groups h3::before { content: ""; width: 10px; height: 14px; border: 2px solid var(--gold); border-bottom: 0; border-radius: 999px 999px 0 0; flex: none; }
+.groups ul { margin: 0; padding-inline-start: 20px; color: var(--ink-soft); display: grid; gap: 6px; font-size: 16px; }
+.groups li b { color: var(--ink); font-weight: 600; }
+
+/* home sections */
+.blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .blocks { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .blocks { grid-template-columns: 1fr; } }
+.block { padding: 18px 20px; }
+.block h3 { font-size: 18px; }
+.block .en { font-size: 13px; color: var(--gold); font-weight: 600; margin: 2px 0 6px; direction: ltr; }
+[lang="ar"] .block .en { text-align: right; }
+.block p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.65; }
+
+/* faq */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+.faq summary { cursor: pointer; list-style: none; padding: 14px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--emerald); font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding-bottom: 16px; color: var(--ink-soft); }
+
+.log { display: grid; grid-template-columns: 140px 1fr; gap: 16px; max-width: 820px; }
+.log .v { font: 700 18px "Reem Kufi", sans-serif; color: var(--emerald); }
+.log .d { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 560px) { .log { grid-template-columns: 1fr; gap: 4px; } }
+
+footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: 15px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+footer a { color: var(--ink-soft); }
+
+html[lang="ar"] [data-l="en"], html[lang="en"] [data-l="ar"] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--emerald)"/><path d="M9 26V15a7 7 0 0 1 14 0v11" fill="none" stroke="#E7C46A" stroke-width="3"/></svg>
+      <span data-l="ar">رواقي</span><span data-l="en">Ruwaqi</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#start"><span data-l="ar">البدء</span><span data-l="en">Get started</span></a>
+      <a href="#settings"><span data-l="ar">الإعدادات</span><span data-l="en">Settings</span></a>
+      <a href="#sections"><span data-l="ar">أقسام الرئيسية</span><span data-l="en">Home sections</span></a>
+      <a href="#faq"><span data-l="ar">أسئلة شائعة</span><span data-l="en">FAQ</span></a>
+      <a href="#support"><span data-l="ar">الدعم</span><span data-l="en">Support</span></a>
+    </nav>
+    <button class="lang" type="button" id="lang"><span data-l="ar">English</span><span data-l="en">العربية</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow"><span data-l="ar">قالب لمتاجر سلة</span><span data-l="en">A theme for Salla stores</span></p>
+        <h1 style="margin-top:10px">
+          <span data-l="ar">رواقي: متجرك بروح <span>السوق الحديث</span></span>
+          <span data-l="en">Ruwaqi: your store with a <span>modern market</span> feel</span>
+        </h1>
+        <p class="lead" data-l="ar">شريط أقسام بالصور، بنرات عريضة، بطاقات تُظهر الخصم أولاً، وزر عروض يتغيّر مع المناسبات. كل شيء يُعدَّل من محرر سلة، بالعربية والإنجليزية.</p>
+        <p class="lead" data-l="en">A picture category bar, wide banners, cards that show the discount first and an offers button that follows the occasions. Everything is edited in the Salla editor, in Arabic and English.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="https://wa.me/966510381069" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <span data-l="ar">تواصل عبر واتساب</span><span data-l="en">Chat on WhatsApp</span>
+          </a>
+          <a class="btn btn-line" href="#start"><span data-l="ar">دليل الإعداد</span><span data-l="en">Setup guide</span></a>
+        </div>
+      </div>
+      <div class="arcade" aria-hidden="true">
+        <div class="arch"><b data-l="ar">أقسام بالصور</b><b data-l="en">Picture categories</b><span data-l="ar">تحت البحث</span><span data-l="en">under the search</span></div>
+        <div class="arch"><b data-l="ar">بنرات عريضة</b><b data-l="en">Wide banners</b><span data-l="ar">صور أو فيديو</span><span data-l="en">pictures or video</span></div>
+        <div class="arch"><b data-l="ar">الخصم أولاً</b><b data-l="en">Discount first</b><span data-l="ar">على كل بطاقة</span><span data-l="en">on every card</span></div>
+        <div class="arch"><b data-l="ar">زر المناسبات</b><b data-l="en">Occasion button</b><span data-l="ar">رمضان، العيد…</span><span data-l="en">Ramadan, Eid…</span></div>
+        <div class="arch"><b data-l="ar">صفحات الماركات</b><b data-l="en">Brand pages</b><span data-l="ar">بألوان كل ماركة</span><span data-l="en">in each brand's colours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">الدعم الفني</span><span data-l="en">Support</span></p>
+        <h2><span data-l="ar">نحن هنا لمساعدتك</span><span data-l="en">We are here to help</span></h2>
+        <p data-l="ar">راسلنا بسؤالك ورابط متجرك، ونساعدك في الإعداد أو أي مشكلة في القالب.</p>
+        <p data-l="en">Send us your question and your store link, and we will help with the setup or any problem with the theme.</p>
+      </div>
+      <div class="support">
+        <a class="card contact" href="https://wa.me/966510381069" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
+          <span><small data-l="ar">واتساب</small><small data-l="en">WhatsApp</small><strong>+966 51 038 1069</strong></span>
+        </a>
+        <a class="card contact" href="tel:+966510381069">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+          <span><small data-l="ar">الهاتف</small><small data-l="en">Phone</small><strong>0510381069</strong></span>
+        </a>
+        <a class="card contact" href="mailto:smartbestksa@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></span>
+          <span><small data-l="ar">البريد الإلكتروني</small><small data-l="en">Email</small><strong>smartbestksa@gmail.com</strong></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">البدء</span><span data-l="en">Get started</span></p>
+        <h2><span data-l="ar">جهّز متجرك في خمس خطوات</span><span data-l="en">Set up your store in five steps</span></h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3><span data-l="ar">ثبّت القالب وفعّله</span><span data-l="en">Install and activate the theme</span></h3>
+            <p data-l="ar">اشترِ رواقي من متجر قوالب سلة، ثم فعّله من صفحة القوالب في لوحة التحكم.</p>
+            <p data-l="en">Buy Ruwaqi in the Salla theme store, then activate it from the themes page in your dashboard.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><span data-l="ar">افتح محرر القالب</span><span data-l="en">Open the theme editor</span></h3>
+            <p data-l="ar">اضغط <span class="path">تخصيص</span> على القالب. في <span class="path">خيارات رأس الصفحة ← تخطيط رأس الصفحة</span> اختر <b>رواقي (Ruwaqi)</b>؛ هو الاختيار الافتراضي.</p>
+            <p data-l="en">Press <span class="path">Customize</span> on the theme. In <span class="path">Header options → Header layout</span> choose <b>Ruwaqi</b>; it is the default.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><span data-l="ar">الشعار والألوان</span><span data-l="en">Logo and colours</span></h3>
+            <p data-l="ar">في <span class="path">رواقي - الشكل العام</span> ارفع الشعار (اختياري؛ وإلا يُستخدم شعار متجرك)، واختر الألوان الأربعة، واكتب نص التوصيل أعلى الصفحة.</p>
+            <p data-l="en">In <span class="path">Ruwaqi - General look</span> upload a logo (optional; your store logo is used otherwise), pick the four colours and write the delivery line at the top.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><span data-l="ar">شريط الأقسام</span><span data-l="en">The category bar</span></h3>
+            <p data-l="ar">في <span class="path">رواقي - شريط الأقسام</span> أضف أقسامك: صورة دائرية أو أيقونة، والاسم، واسم مختصر للشريط، والرابط.</p>
+            <p data-l="en">In <span class="path">Ruwaqi - Category bar</span> add your categories: a round picture or an icon, the name, a short name for the bar and the link.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><span data-l="ar">رتّب الصفحة الرئيسية</span><span data-l="en">Build the home page</span></h3>
+            <p data-l="ar">من <span class="path">أقسام الصفحة</span> أضف أقسام «رواقي» التي تريدها ورتّبها بالسحب، ثم اضغط حفظ ونشر.</p>
+            <p data-l="en">From <span class="path">Page sections</span> add the "Ruwaqi" sections you want, drag them into order, then save and publish.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="settings">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">الإعدادات</span><span data-l="en">Settings</span></p>
+        <h2><span data-l="ar">كل ما يمكنك تعديله</span><span data-l="en">Everything you can change</span></h2>
+        <p data-l="ar">تجد هذه المجموعات في إعدادات القالب داخل المحرر، كل مجموعة تبدأ بكلمة «رواقي».</p>
+        <p data-l="en">These groups are in the theme settings inside the editor; each one starts with the word "Ruwaqi".</p>
+      </div>
+      <div class="groups">
+        <div class="card">
+          <h3><span data-l="ar">الشكل العام</span><span data-l="en">General look</span></h3>
+          <ul data-l="ar">
+            <li><b>الألوان:</b> الرئيسي للأزرار والسلة، الذهبي، لون الأسعار والخصم، والداكن لزر الشراء.</li>
+            <li><b>نص التوصيل</b> أعلى الصفحة ونسخة مختصرة للجوال، والنص داخل مربع البحث.</li>
+            <li><b>زر العربية | English</b> وقائمة «المزيد» (طلباتي، المفضلة، اللغة والعملة).</li>
+            <li><b>حركة الافتتاح</b> وحركة الأقسام عند التمرير، يمكن إيقافهما.</li>
+          </ul>
+          <ul data-l="en">
+            <li><b>Colours:</b> main for buttons and the cart, gold, the price and discount colour, and dark for the buy button.</li>
+            <li><b>Delivery line</b> at the top with a short phone version, and the search box text.</li>
+            <li><b>العربية | English button</b> and the "More" menu (orders, wishlist, language and currency).</li>
+            <li><b>Opening animation</b> and section motion on scroll; both can be switched off.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-l="ar">الماركات</span><span data-l="en">Brands</span></h3>
+          <ul data-l="ar">
+            <li>أضف ماركاتك: الاسم، وصف قصير، صورة وشعار، الرابط، وثلاثة ألوان لكل ماركة.</li>
+            <li>تظهر في قسم «تسوّق حسب الماركة» وفي القائمة الجانبية وصفحة الماركات.</li>
+            <li>نقاط الثقة وعنوان ووصف صفحة الماركات.</li>
+          </ul>
+          <ul data-l="en">
+            <li>Add your brands: name, short note, picture and logo, link and three colours for each brand.</li>
+            <li>They appear in "Shop by brand", in the side menu and on the brands page.</li>
+            <li>Trust points, title and description of the brands page.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-l="ar">زر العروض أسفل الجوال</span><span data-l="en">Offers button on phones</span></h3>
+          <ul data-l="ar">
+            <li>زر بارز في منتصف الشريط السفلي، بنصّه ورابطه وشكله.</li>
+            <li><b>مناسبات بتاريخ:</b> حدّد من تاريخ إلى تاريخ، والشكل (إطلاق المتجر، الجمعة البيضاء، اليوم الوطني / يوم التأسيس، رمضان، العيد)، والنص والرابط. يتغيّر الزر وحده في تلك الأيام.</li>
+          </ul>
+          <ul data-l="en">
+            <li>A raised button in the middle of the bottom bar, with its label, link and style.</li>
+            <li><b>Dated occasions:</b> set a from and to date, the style (store launch, White Friday, National / Founding Day, Ramadan, Eid), the label and the link. The button changes by itself on those days.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-l="ar">بطاقة المنتج وصفحة المنتج</span><span data-l="en">Product card and page</span></h3>
+          <ul data-l="ar">
+            <li>إظهار نسبة الخصم (مثل «خصم 34٪») على البطاقة وفي صفحة المنتج.</li>
+            <li>لون الشارة حسب نوعها: مجموعات، هدايا، روائح.</li>
+            <li>صندوق العروض ونقاط الثقة في صفحة المنتج.</li>
+            <li>ترجمة كلمات القالب للموقع الإنجليزي.</li>
+          </ul>
+          <ul data-l="en">
+            <li>Show the discount (for example "34% off") on the card and on the product page.</li>
+            <li>Badge colour by kind: sets, gifts, scents.</li>
+            <li>An offers box and trust points on the product page.</li>
+            <li>Your own English wording for the theme's words.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-l="ar">شريط الأقسام</span><span data-l="en">Category bar</span></h3>
+          <ul data-l="ar">
+            <li>يظهر أسفل البحث، والقسم الحالي مميَّز.</li>
+            <li>صورة دائرية أو أيقونة ملوّنة جاهزة لكل قسم.</li>
+          </ul>
+          <ul data-l="en">
+            <li>Shown under the search, with the current category marked.</li>
+            <li>A round picture or a ready colour icon for each category.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-l="ar">التذييل</span><span data-l="en">Footer</span></h3>
+          <ul data-l="ar">
+            <li>صندوق «عن المتجر» قابل للفتح مع روابط كل الأقسام.</li>
+            <li>عمودا «تسوّق» و«المساعدة»، وصف روابط بالأيقونات أسفل التذييل.</li>
+          </ul>
+          <ul data-l="en">
+            <li>An "About the store" box that opens, with links to every category.</li>
+            <li>"Shop" and "Help" columns, and a row of icon links at the bottom.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sections">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">أقسام الصفحة الرئيسية</span><span data-l="en">Home sections</span></p>
+        <h2><span data-l="ar">15 قسماً تضيفها وترتّبها كما تريد</span><span data-l="en">15 sections to add and arrange as you like</span></h2>
+      </div>
+      <div class="blocks">
+        <div class="card block"><h3>بنرات عريضة</h3><p class="en">Hero banners</p><p data-l="ar">بنرات بعرض الشاشة تتحرك وحدها، بصورة أو فيديو قصير، وصورة خاصة للموقع الإنجليزي.</p><p data-l="en">Edge-to-edge banners that move by themselves, with a picture or a short video and an English picture option.</p></div>
+        <div class="card block"><h3>منتجات</h3><p class="en">Products</p><p data-l="ar">صف أو شبكة أو قائمة: منتجات تختارها، تصنيف، ماركة، الأحدث، التخفيضات، الأكثر مبيعاً أو الأعلى تقييماً، على خلفية ملوّنة مع عدّاد «ينتهي خلال».</p><p data-l="en">A row, grid or list: chosen products, a category, a brand, newest, on sale, best sellers or top rated, on a colour band with an "ends in" countdown.</p></div>
+        <div class="card block"><h3>تسوّق حسب المجموعة</h3><p class="en">Shop by collection</p><p data-l="ar">مجموعاتك بصورها في صف واحد.</p><p data-l="en">Your collections with their pictures in one row.</p></div>
+        <div class="card block"><h3>صور بالأسعار</h3><p class="en">Price tiles</p><p data-l="ar">صور مربعة بشريط السعر والاسم تحتها.</p><p data-l="en">Square pictures with a price strip and the name below.</p></div>
+        <div class="card block"><h3>هدايا لكل ميزانية</h3><p class="en">Budget band</p><p data-l="ar">شريط ملوّن ببطاقات «من 119 ر.س».</p><p data-l="en">A colour band with "From 119 SAR" cards.</p></div>
+        <div class="card block"><h3>لوحة إعلانية</h3><p class="en">Promo panel</p><p data-l="ar">صورة أو لون بعنوان وزر، وصور منتجات على الجانبين.</p><p data-l="en">A picture or colour with a title and a button, and product pictures on both sides.</p></div>
+        <div class="card block"><h3>تسوّق حسب الماركة</h3><p class="en">Shop by brand</p><p data-l="ar">بطاقات الماركات بألوانها.</p><p data-l="en">Brand cards in their own colours.</p></div>
+        <div class="card block"><h3>أيقونات الأقسام</h3><p class="en">Icon shortcuts</p><p data-l="ar">اختصارات سريعة بأيقونات ملوّنة.</p><p data-l="en">Quick shortcuts with colour icons.</p></div>
+        <div class="card block"><h3>شريط متحرك</h3><p class="en">Moving strip</p><p data-l="ar">سطر متحرك للعروض والتوصيل.</p><p data-l="en">A moving line for offers and delivery.</p></div>
+        <div class="card block"><h3>فيديو</h3><p class="en">Video</p><p data-l="ar">فيديو صامت يعمل عند ظهوره مع نص وزر.</p><p data-l="en">A muted video that plays when shown, with words and a button.</p></div>
+        <div class="card block"><h3>أرقام</h3><p class="en">Numbers</p><p data-l="ar">أرقام متجرك: المنتجات، الماركات، التقييم.</p><p data-l="en">Your store in numbers: products, brands, rating.</p></div>
+        <div class="card block"><h3>مزايا المتجر</h3><p class="en">Store features</p><p data-l="ar">التوصيل والدفع والاسترجاع بأيقونات.</p><p data-l="en">Delivery, payment and returns with icons.</p></div>
+        <div class="card block"><h3>نص كبير</h3><p class="en">Story</p><p data-l="ar">قصة متجرك بخط كبير وزر.</p><p data-l="en">Your store's story in large type with a button.</p></div>
+        <div class="card block"><h3>أسئلة شائعة</h3><p class="en">FAQ</p><p data-l="ar">أسئلة وأجوبة تُفتح بضغطة.</p><p data-l="en">Questions and answers that open with a tap.</p></div>
+        <div class="card block"><h3>منتجات قد تعجبك</h3><p class="en">More products</p><p data-l="ar">شبكة منتجات طويلة في آخر الصفحة.</p><p data-l="en">A long product grid at the end of the page.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">أسئلة شائعة</span><span data-l="en">FAQ</span></p>
+        <h2><span data-l="ar">أسئلة يطرحها التجار</span><span data-l="en">What merchants ask</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span data-l="ar">هل يدعم القالب العربية والإنجليزية؟</span><span data-l="en">Does the theme support Arabic and English?</span></summary>
+          <p data-l="ar">نعم. الموقع العربي من اليمين إلى اليسار والإنجليزي من اليسار إلى اليمين، ولكل نص في الإعدادات حقل عربي وإنجليزي.</p>
+          <p data-l="en">Yes. The Arabic site reads right to left and the English site left to right, and every text setting has an Arabic and an English field.</p>
+        </details>
+        <details>
+          <summary><span data-l="ar">كيف يتغيّر زر العروض في رمضان أو العيد؟</span><span data-l="en">How does the offers button change for Ramadan or Eid?</span></summary>
+          <p data-l="ar">في «رواقي - زر العروض» أضف مناسبة بتاريخ البداية والنهاية والشكل والنص. في تلك الأيام يظهر الزر بشكل المناسبة، وبعدها يعود للشكل الأساسي وحده.</p>
+          <p data-l="en">In "Ruwaqi - Offers button" add an occasion with a start and end date, a style and a label. On those days the button takes the occasion's look, then goes back to the usual one by itself.</p>
+        </details>
+        <details>
+          <summary><span data-l="ar">هل يغيّر القالب منتجاتي أو طلباتي؟</span><span data-l="en">Does the theme change my products or orders?</span></summary>
+          <p data-l="ar">لا. القالب يغيّر شكل المتجر فقط؛ منتجاتك وطلباتك وعملاؤك تبقى كما هي في سلة.</p>
+          <p data-l="en">No. The theme only changes how the store looks; your products, orders and customers stay as they are in Salla.</p>
+        </details>
+        <details>
+          <summary><span data-l="ar">أين تظهر نسبة الخصم؟</span><span data-l="en">Where does the discount show?</span></summary>
+          <p data-l="ar">على بطاقة المنتج وفي صفحة المنتج لكل منتج له سعر مخفّض. يمكن إيقافها من «رواقي - بطاقة المنتج وصفحة المنتج».</p>
+          <p data-l="en">On the product card and the product page of every product with a sale price. It can be switched off in "Ruwaqi - Product card and page".</p>
+        </details>
+        <details>
+          <summary><span data-l="ar">هل يمكنني الرجوع إلى رأس الصفحة الافتراضي؟</span><span data-l="en">Can I go back to the default header?</span></summary>
+          <p data-l="ar">نعم. في «خيارات رأس الصفحة ← تخطيط رأس الصفحة» اختر الافتراضي أو المبسّط في أي وقت.</p>
+          <p data-l="en">Yes. In "Header options → Header layout" choose Default or Lite at any time.</p>
+        </details>
+        <details>
+          <summary><span data-l="ar">كيف أطلب المساعدة؟</span><span data-l="en">How do I get help?</span></summary>
+          <p data-l="ar">راسلنا على واتساب ‎+966 51 038 1069‎ أو على البريد smartbestksa@gmail.com، مع رابط متجرك ووصف قصير أو صورة للمشكلة.</p>
+          <p data-l="en">Message us on WhatsApp +966 51 038 1069 or at smartbestksa@gmail.com with your store link and a short description or a screenshot of the problem.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="changelog">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-l="ar">سجل التحديثات</span><span data-l="en">Change log</span></p>
+        <h2><span data-l="ar">الإصدارات</span><span data-l="en">Releases</span></h2>
+      </div>
+      <div class="log">
+        <div><div class="v">1.0.0</div><div class="d"><span data-l="ar">ديسمبر 2026</span><span data-l="en">December 2026</span></div></div>
+        <p data-l="ar">الإصدار الأول: 15 قسماً للصفحة الرئيسية، شريط أقسام بالصور، زر عروض للمناسبات، صفحات ماركات، ونسبة الخصم على البطاقات.</p>
+        <p data-l="en">First release: 15 home sections, a picture category bar, an occasion offers button, brand pages and the discount on cards.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-l="ar">رواقي · قالب لمتاجر سلة</span><span data-l="en">Ruwaqi · a theme for Salla stores</span></span>
+    <span><a href="https://wa.me/966510381069" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:smartbestksa@gmail.com">smartbestksa@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(l) {
+    root.lang = l;
+    root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('ruwaqi-lang', l); } catch (e) {}
+  }
+  var start = 'ar';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    start = q === 'en' || q === 'ar' ? q : (localStorage.getItem('ruwaqi-lang') || 'ar');
+  } catch (e) {}
+  set(start);
+  document.getElementById('lang').addEventListener('click', function () { set(root.lang === 'ar' ? 'en' : 'ar'); });
+})();
+</script>
+</body>
+</html>
