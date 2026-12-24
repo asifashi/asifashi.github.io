@@ -74,6 +74,7 @@ export const stores = [
       'I redesigned the Salla store with swipeable category and product rows and a flash-sale section.',
       'Flash-sale automation and catalogue management through the Salla API.',
       'Tabby and Tamara payments, SMSA and Aramex shipping, and Meta, Snapchat and TikTok pixels.',
+      'Meta ads run from code: the Marketing API builds each campaign, and AI writes the copy and posters in seven languages.',
     ],
     chips: ['Salla', 'Mobile apps', 'Flash sales'],
   },
@@ -98,6 +99,8 @@ export const commerce = [
   { name: 'Marketplace integrations', text: 'Orders from Amazon.sa, noon, Trendyol and Salla flow into ERPNext for automatic invoicing. Each order has a unique key to prevent duplicates.', chips: ['Amazon SP-API', 'noon', 'Trendyol', 'Salla'], url: '' },
   { name: 'One catalogue, every channel', text: '5,000+ wholesale products with photos, cartons and barcodes, listed on Salla, Trendyol, noon and Amazon through their APIs.', chips: ['REST APIs', 'Listings'], url: '' },
   { name: 'RUWAQI Salla theme', text: 'An Arabic-first storefront theme built for the Salla theme store, with its own setup guide and support site.', chips: ['Salla Twig', 'RTL'], url: '/ruwaqi/' },
+  { name: 'Meta ads, built with AI', text: 'A Meta business app connects the store\u2019s pixel and product catalogue. Campaigns are created through the Marketing API, with AI-written copy and posters in seven languages, and go live only after approval.', chips: ['Marketing API', 'Pixel', 'AI creative'], url: '' },
+  { name: 'Marketing automation', text: 'Arabic and English B2B email campaigns with paced sending, opt-out handling and UTM links, plus app links that open the App Store, Google Play or AppGallery on any phone, even inside Instagram and TikTok.', chips: ['Email', 'UTM', 'App links'], url: '' },
   { name: 'Earlier e-commerce builds', text: 'The 6amMart delivery platform for a Saudi client on the App Store and Play Store, the Bizify EPOS (React, Node.js, MongoDB) and the TheCorpsol Shopify store.', chips: ['6amMart', 'EPOS', 'Shopify'], url: '' },
 ]
 
@@ -112,7 +115,7 @@ export const integrations = [
   { k: 'Commerce', v: ['Amazon SP-API', 'noon', 'Trendyol', 'Salla API', 'Salla OAuth', 'Shopify'] },
   { k: 'Payments & billing', v: ['Paddle', 'Tabby', 'Tamara', 'Moyasar'] },
   { k: 'Maps & data', v: ['HERE Maps', 'Google Places', 'Saudi National Address'] },
-  { k: 'Messaging & marketing', v: ['WhatsApp Cloud API', 'Meta Marketing API', 'Zoho Mail', 'Meta, Snapchat and TikTok pixels'] },
+  { k: 'Messaging & marketing', v: ['Meta Marketing API', 'Meta product catalogues', 'Meta, Snapchat and TikTok pixels', 'WhatsApp Cloud API', 'Zoho Mail', 'Google Search Console'] },
   { k: 'Shipping & devices', v: ['SMSA', 'Aramex', 'ZKTeco biometrics'] },
   { k: 'Compliance', v: ['ZATCA Phase 2 e-invoicing', 'GOSI', 'WPS'] },
 ]
@@ -124,6 +127,7 @@ export const jobs2: Job[] = [
       'Built and run the online stores smartbest.co (website and mobile apps, over 95% of digital sales) and 24souk.com.',
       'Run three ERPNext sites with seven custom apps, POS at five branches, CRM, HR, accounting and stock management.',
       'Built the marketplace integration layer for Amazon.sa, noon, Trendyol and Salla, with automatic billing and a packing app.',
+      'Built the marketing stack: a Meta business app with pixel and product catalogue, and campaigns created through the Marketing API with AI-made copy, posters and video in seven languages.',
       'Built B2B websites for the medical and wholesale divisions, with quote requests flowing into the CRM.',
       'Design and run the infrastructure on Oracle Cloud and AWS, including releases, backups, monitoring and security.',
     ],
@@ -150,6 +154,7 @@ export const skills2: SkillGroup[] = [
   { k: 'Cloud & DevOps', v: ['AWS EC2', 'Oracle Cloud ARM', 'Ubuntu / Linux', 'nginx', 'Docker', 'gunicorn', 'pm2', 'systemd', 'bash', 'Git', 'Let\u2019s Encrypt'] },
   { k: 'Security & quality', v: ['2FA', 'HMAC signatures', 'Hashed API keys', 'Rate limiting', 'Permission audits', 'Automated tests', 'Puppeteer'] },
   { k: 'AI', v: ['Claude API', 'Tool calling', 'AI agents', 'Human approval flows'] },
+  { k: 'Marketing tech', v: ['Meta Marketing API', 'Meta pixel & catalogues', 'AI ad creative', 'Multilingual campaigns', 'WhatsApp Cloud API', 'Email campaigns', 'UTM tracking', 'Smart app links', 'Technical SEO'] },
   { k: 'E-commerce', v: ['Salla themes & apps', 'Shopify', 'Marketplaces', 'Payments', 'Shipping', 'Pixels & ads'] },
   { k: 'SaaS', v: ['Plans & credits', 'Paddle billing', 'Provisioning', 'English & Arabic', 'SEO', 'ERPNext'] },
 ]

@@ -95,6 +95,7 @@
   .diagram ul:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr }
   .diagram ul { grid-template-columns: 1fr 1fr; gap: 12px }
   .systems { display: grid; grid-template-columns: 1fr 1fr }
+  .systems button:last-child:nth-child(odd) { grid-column: 1/-1 }
   .systems button { padding: 10px 7px; font-size: 12px; line-height: 1.35; border-radius: 12px; min-height: 44px }
   .ops-grid details:nth-child(2) { border-top: 0 }
   .commerce { row-gap: 0 }

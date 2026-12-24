@@ -119,8 +119,28 @@ const fly: ArchSystem = {
   ],
 }
 
+const ads: ArchSystem = {
+  id: 'ads',
+  name: 'Meta ads with AI',
+  tag: 'Marketing API + AI creative',
+  summary: 'The store is connected to Meta through its own business app. AI writes the copy and builds the posters, code creates the campaigns, and a person approves every launch.',
+  layers: [
+    { title: 'Inputs', nodes: [{ t: 'Product photos', s: 'from the store' }, { t: 'Prices + links', s: 'Salla product pages' }, { t: 'Owner videos', s: 'presenter clips' }] },
+    { title: 'AI creative', nodes: [{ t: 'Ad copy', s: '7 languages' }, { t: 'Posters', s: '4:5 feed + 9:16 Stories' }, { t: 'Video', s: 'colour fix, price bar, end card' }] },
+    { title: 'Marketing API', nodes: [{ t: 'Business app', s: 'system user token' }, { t: 'Campaigns', s: 'one ad set per language' }, { t: 'Review', s: 'created paused' }] },
+    { title: 'Meta', nodes: [{ t: 'Pixel', s: 'optimised for purchases' }, { t: 'Product catalogue', s: 'store product ids' }, { t: 'Advantage+', s: 'audience + placements' }] },
+    { title: 'Store', nodes: [{ t: 'smartbest.co', s: 'Salla' }, { t: 'UTM links', s: 'per campaign' }, { t: 'Results', s: 'purchases per ad' }] },
+  ],
+  notes: [
+    'One ad set per language: Arabic, English, Hindi, Urdu, Bengali, Malayalam and Filipino.',
+    'Each ad carries a 4:5 feed image and a 9:16 Stories and Reels image, so one ad fits every placement.',
+    'Campaigns are created paused through the Marketing API and switched on only after a person approves them.',
+    'Catalogue items share the store\u2019s product ids and every link carries UTM tags, so each sale traces back to its ad.',
+  ],
+}
+
 export const systemsFrappe = [platform, sync, market, saas]
-export const systemsStack = [msa, saas, market, fly]
+export const systemsStack = [msa, saas, market, fly, ads]
 
 const deploy: OpsItem = { title: 'Deployment kit', stat: '~70 s', statLabel: 'to update or roll back a server', text: 'Install, update, rollback, backup, restore, health, SSL and hardening scripts for Ubuntu servers, with versioned releases and SHA-256 checksums.', chips: ['bash', 'versioned releases', 'rollback'] }
 const tests: OpsItem = { title: 'Tested before it ships', stat: '93', statLabel: 'automated test groups', text: 'A full server install rehearsed in a Docker container with systemd, plus API and browser tests (Puppeteer) that run before a release goes live.', chips: ['Docker', 'Puppeteer', 'API tests'] }

@@ -128,7 +128,7 @@ export const jobs = [
       'Designed the architecture on Oracle Cloud and manage staged releases, backups, rollback, monitoring, performance tuning and two-factor authentication.',
       'Run ZATCA Phase 2 e-invoicing in production on every till and office invoice.',
       'Connected Amazon, noon, Trendyol and Salla to ERPNext with automatic billing and a packing app.',
-      'Built and run the online stores smartbest.co (with mobile apps, over 95% of digital sales) and 24souk.com.',
+      'Built and run the online stores smartbest.co (with mobile apps, over 95% of digital sales) and 24souk.com, and their marketing: Meta pixel and product catalogue, and Marketing API campaigns with AI-made ads in seven languages.',
     ],
   },
   {
@@ -154,7 +154,8 @@ export const skills = [
   { k: 'Security & quality', v: ['2FA', 'HMAC signatures', 'Encrypted keys', 'Rate limiting', 'Permission audits', 'Automated tests', 'Puppeteer'] },
   { k: 'Front end', v: ['Vue 3', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Jinja', 'PWA', 'Arabic RTL'] },
   { k: 'Back end & data', v: ['Python', 'Flask', 'Node.js', 'MariaDB', 'PostgreSQL', 'Redis', 'MongoDB', 'PHP'] },
-  { k: 'AI', v: ['Claude API', 'Tool calling', 'AI agents', 'Human approval flows'] },
+  { k: 'AI', v: ['Claude API', 'Tool calling', 'AI agents', 'Human approval flows', 'AI ad creative'] },
+  { k: 'Marketing tech', v: ['Meta Marketing API', 'Meta pixel & catalogues', 'AI ad creative', 'Multilingual campaigns', 'WhatsApp Cloud API', 'Email campaigns', 'UTM tracking', 'Smart app links', 'Technical SEO'] },
 ]
 
 export const beyond = [
