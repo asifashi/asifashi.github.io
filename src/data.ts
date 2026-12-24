@@ -23,14 +23,14 @@ export const apps: App[] = [
     id: 'pos',
     name: 'POS Sales Apps',
     tag: 'Vue 3 · Frappe · ERPNext POS',
-    line: 'The till apps every branch sells through, from barcode scan to ZATCA-compliant receipt.',
+    line: 'Till apps for retail shops, from barcode scan to a ZATCA-compliant receipt.',
     points: [
       'Barcode sales, returns, held sales, Sales Orders in the till and warranty certificates.',
       'Cash, card, bank transfer, split payments and Tabby and Tamara in-store BNPL.',
       'Shift close with denominations, cash transfer to office and a check against the mirror system.',
       'Price-list lock, minimum price, discount rules, sales person rules and oldest-expiry batch pick.',
     ],
-    chips: ['5 branches', 'ZATCA receipts', 'BNPL'],
+    chips: ['ZATCA receipts', 'split payments', 'BNPL'],
   },
   {
     id: 'sync',
@@ -40,7 +40,7 @@ export const apps: App[] = [
     points: [
       'Invoices, payments, orders, receipts, journal entries, stock transfers and master data.',
       'Queue with idempotency keys, retries, a sync log and a force-sync button.',
-      'More than 6,000 invoices mirrored, with multi-company account mapping.',
+      'Multi-company account and cost-centre mapping by account number.',
     ],
     chips: ['on submit & cancel', 'idempotent', 'multi-company'],
   },
@@ -53,7 +53,7 @@ export const apps: App[] = [
       'The integration pulls orders on a schedule and verifies signed webhooks from Amazon.sa, noon, Trendyol and Salla. It uses the Amazon Selling Partner API and encrypts stored keys.',
       'A unique key links each order to its invoice, returns and credit notes.',
       'A phone packing app with photos, missing-item reasons and biller alerts.',
-      'I created 5,012 wholesale items through the REST API and automated their marketplace listings.',
+      'Products are created through the REST API and listed on every marketplace from one catalogue.',
     ],
     chips: ['Amazon SP-API', 'auto billing', 'packing app'],
   },
@@ -67,7 +67,7 @@ export const apps: App[] = [
       'Plan gating with one wildcard has_permission hook.',
       'English/Arabic RTL front end, POS, HR, payroll and automated ZATCA onboarding.',
       'AI assistant on the Claude API that drafts sales, purchases and expenses for approval.',
-      'The deployment kit runs with one command. All 93 test groups passed on v16.60.',
+      'One-command deployment kit, with automated API and browser tests before every release.',
     ],
     chips: ['multi-tenant', 'AI assistant', 'RTL'],
   },
@@ -80,7 +80,7 @@ export const apps: App[] = [
       'Client portal, inbound and outbound requests, carton ledger, optional serials.',
       'Per-carton charges billed as Sales Invoices and emailed to the client.',
     ],
-    chips: ['client portal', '98 checks'],
+    chips: ['client portal', 'auto invoicing'],
   },
   {
     id: 'hr',
@@ -90,7 +90,7 @@ export const apps: App[] = [
     points: [
       'GOSI, end-of-service, WPS bank salary files and a compliance dashboard.',
       'Staff use the app to request late arrivals or attach a medical report to a leave request.',
-      'ZKTeco punches forwarded to two Frappe sites.',
+      'ZKTeco fingerprint punches feed automatic attendance in Frappe HR.',
     ],
     chips: ['GOSI', 'WPS', 'ZKTeco'],
   },
@@ -123,12 +123,12 @@ export const jobs = [
   {
     org: 'Arwa Abdullah Mohammed Alraba Trading (SmartBest)', role: 'Lead Software Engineer', place: 'Riyadh', when: '09/2024 \u2013 Present',
     points: [
-      'Run three production ERPNext sites across five retail branches, head office, e-commerce and a medical division.',
+      'Own the company\u2019s multi-company ERPNext platform end to end: retail POS, e-commerce, warehouse, HR and accounting.',
       'Created 7 custom Frappe apps and implemented CRM, HR and Payroll, Accounts, Stock, workflows and email automation.',
       'Designed the architecture on Oracle Cloud and manage staged releases, backups, rollback, monitoring, performance tuning and two-factor authentication.',
       'Run ZATCA Phase 2 e-invoicing in production on every till and office invoice.',
       'Connected Amazon, noon, Trendyol and Salla to ERPNext with automatic billing and a packing app.',
-      'Built and run the online stores smartbest.co (with mobile apps, over 95% of digital sales) and 24souk.com, and their marketing: Meta pixel and product catalogue, and Marketing API campaigns with AI-made ads in seven languages.',
+      'Built and run the online stores smartbest.co (with mobile apps) and 24souk.com, and their marketing: Meta pixel and product catalogue, and Marketing API campaigns with AI-made ads in seven languages.',
     ],
   },
   {
@@ -161,5 +161,5 @@ export const skills = [
 export const beyond = [
   { name: 'MyShortAddress', kind: 'Saudi address SaaS', text: '800+ business accounts and paying subscribers. Web app, bulk upload and REST API.', shot: '/shots/msa.webp', host: 'myshortaddress.com', url: 'https://myshortaddress.com' },
   { name: '24souk.com', kind: 'Online store I built', text: 'Perfume and gift store on Salla with a custom storefront design.', shot: '/shots/souk.webp', host: '24souk.com', url: 'https://24souk.com' },
-  { name: 'smartbest.co', kind: 'Online store I built', text: 'Store and mobile apps with over 95% of the company\u2019s digital sales.', shot: '/shots/sb.webp', host: 'smartbest.co', url: 'https://smartbest.co' },
+  { name: 'smartbest.co', kind: 'Online store I built', text: 'Salla store and mobile apps, with flash-sale automation and AI-made Meta ads.', shot: '/shots/sb.webp', host: 'smartbest.co', url: 'https://smartbest.co' },
 ]

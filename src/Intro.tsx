@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowUpRight, Blocks, Cloud, Download, Layers3, MapPin,
-  Menu, Moon, Network, Server, ShoppingBag, Store, Sun, Users, X,
+  Briefcase, Menu, Moon, Network, ShoppingBag, Sun, Users, X,
 } from 'lucide-react'
 import { person } from './data'
 import { SystemMap } from './SystemMap'
@@ -124,7 +124,7 @@ export function Socials() {
   </div>
 }
 
-const erpMetrics = [[Layers3, '7', 'Custom Frappe apps'], [Server, '3', 'Live ERPNext sites'], [Store, '5', 'Retail branches'], [Network, '4', 'Marketplace integrations']] as const
+const erpMetrics = [[Layers3, '7', 'Custom Frappe apps'], [Network, '4', 'Marketplace integrations'], [Cloud, '4', 'SaaS products'], [Briefcase, '6+', 'Years building software']] as const
 const fullMetrics = [[Users, '800+', 'Business accounts'], [Cloud, '4', 'SaaS products'], [ShoppingBag, '2', 'Online stores'], [Blocks, '4', 'Marketplace integrations']] as const
 
 export function Intro({ full }: { full: boolean }) {

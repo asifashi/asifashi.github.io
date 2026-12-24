@@ -8,7 +8,7 @@ import { appsList, Details, fullStackProjects } from './Work'
 
 // Positions in the 600 x 520 design space. Each trace and button share an anchor.
 const erpMap = [
-  { id: 'pos', title: 'POS Sales Apps', lines: ['5 branch tills'], Icon: MonitorSmartphone, x: 138, y: 74, tone: 'amber' },
+  { id: 'pos', title: 'POS Sales Apps', lines: ['Vue 3 · ZATCA'], Icon: MonitorSmartphone, x: 138, y: 74, tone: 'amber' },
   { id: 'sync', title: 'Dual Sync App', lines: ['ERPNext mirror'], Icon: RefreshCw, x: 462, y: 74, tone: 'aqua' },
   { id: 'hub', title: 'Business Hub', lines: ['Multi-tenant SaaS'], Icon: Building2, x: 86, y: 260, tone: 'aqua' },
   { id: 'market', title: 'Marketplaces', lines: ['Amazon · noon', 'Trendyol · Salla'], Icon: ShoppingBag, x: 514, y: 260, tone: 'amber' },

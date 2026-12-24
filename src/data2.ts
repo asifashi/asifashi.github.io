@@ -40,11 +40,11 @@ export const products2: Product[] = [
     shot: '/shots/erp.webp',
     stack: 'Frappe 16 · ERPNext · Python · Jinja · Oracle Cloud ARM',
     points: [
-      'Each customer gets an ERPNext v16 site with plans and add-ons starting at 150 SAR per month.',
+      'Each customer gets a dedicated ERPNext v16 site, with plans and add-ons.',
       'English and Arabic front end with POS, invoicing, HR and payroll, and automated ZATCA Phase 2 onboarding.',
       'Owner console with one-time signed logins, plan gating in one permission hook and a one-command deployment kit.',
-      'An AI assistant on the Claude API with 13 business tools drafts sales, purchases and expenses for a person to approve.',
-      '93/93 automated test groups pass on v16.60.',
+      'An AI assistant on the Claude API uses tool calling to draft sales, purchases and expenses for a person to approve.',
+      'Automated API and browser tests run before every release.',
     ],
   },
   {
@@ -56,7 +56,7 @@ export const products2: Product[] = [
     stack: 'Next.js · Prisma · PostgreSQL · Salla OAuth',
     points: [
       'After a merchant installs the app, shoppers can spin a wheel on the storefront to add a Salla coupon to their cart.',
-      'OAuth with token refresh, HMAC-verified webhooks, abuse controls and a 7 KB widget.',
+      'OAuth with token refresh, HMAC-verified webhooks, abuse controls and a lightweight storefront widget.',
     ],
   },
 ]
@@ -70,7 +70,7 @@ export const stores = [
     desk: '/shots/sb.webp',
     phone: '/shots/sb_m.webp',
     points: [
-      'Electronics, home and lifestyle store with a website and mobile apps that bring over 95% of the company\u2019s digital sales.',
+      'Electronics, home and lifestyle store on Salla, with a website and mobile apps.',
       'I redesigned the Salla store with swipeable category and product rows and a flash-sale section.',
       'Flash-sale automation and catalogue management through the Salla API.',
       'Tabby and Tamara payments, SMSA and Aramex shipping, and Meta, Snapchat and TikTok pixels.',
@@ -97,7 +97,7 @@ export const stores = [
 
 export const commerce = [
   { name: 'Marketplace integrations', text: 'Orders from Amazon.sa, noon, Trendyol and Salla flow into ERPNext for automatic invoicing. Each order has a unique key to prevent duplicates.', chips: ['Amazon SP-API', 'noon', 'Trendyol', 'Salla'], url: '' },
-  { name: 'One catalogue, every channel', text: '5,000+ wholesale products with photos, cartons and barcodes, listed on Salla, Trendyol, noon and Amazon through their APIs.', chips: ['REST APIs', 'Listings'], url: '' },
+  { name: 'One catalogue, every channel', text: 'Wholesale products with photos, cartons and barcodes, listed on Salla, Trendyol, noon and Amazon from one catalogue through their APIs.', chips: ['REST APIs', 'Listings'], url: '' },
   { name: 'RUWAQI Salla theme', text: 'An Arabic-first storefront theme built for the Salla theme store, with its own setup guide and support site.', chips: ['Salla Twig', 'RTL'], url: '/ruwaqi/' },
   { name: 'Meta ads, built with AI', text: 'A Meta business app connects the store\u2019s pixel and product catalogue. Campaigns are created through the Marketing API, with AI-written copy and posters in seven languages, and go live only after approval.', chips: ['Marketing API', 'Pixel', 'AI creative'], url: '' },
   { name: 'Marketing automation', text: 'Arabic and English B2B email campaigns with paced sending, opt-out handling and UTM links, plus app links that open the App Store, Google Play or AppGallery on any phone, even inside Instagram and TikTok.', chips: ['Email', 'UTM', 'App links'], url: '' },
@@ -106,7 +106,7 @@ export const commerce = [
 
 export const websites = [
   { name: 'Medical supplies B2B website', text: 'Product catalogue for labs and clinics, with quote requests that land in the CRM as Leads and Opportunities.', shot: '/shots/med.webp', host: 'arwa-medical.github.io', url: 'https://arwa-medical.github.io' },
-  { name: 'Wholesale supplier website', text: 'Shops browse over 5,000 products across 24 categories and send a list for a quotation.', shot: '/shots/whs.webp', host: 'ksa-wholesale.github.io', url: 'https://ksa-wholesale.github.io' },
+  { name: 'Wholesale supplier website', text: 'Shops search the catalogue, build a product list and send it for a quotation.', shot: '/shots/whs.webp', host: 'ksa-wholesale.github.io', url: 'https://ksa-wholesale.github.io' },
   { name: 'erppluss landing site', text: 'The website of the ERP SaaS, with plans, pricing and demo booking.', shot: '/shots/erp.webp', host: 'erppluss.github.io', url: 'https://erppluss.github.io' },
   { name: 'RUWAQI theme support site', text: 'Setup guide and support pages for the Salla theme, in Arabic and English.', shot: '/shots/ruw.webp', host: 'asifashi.github.io/ruwaqi', url: '/ruwaqi/' },
 ]
@@ -124,8 +124,8 @@ export const jobs2: Job[] = [
   {
     org: 'Arwa Abdullah Mohammed Alraba Trading (SmartBest)', role: 'Lead Software Engineer', place: 'Riyadh', when: '09/2024 \u2013 Present',
     points: [
-      'Built and run the online stores smartbest.co (website and mobile apps, over 95% of digital sales) and 24souk.com.',
-      'Run three ERPNext sites with seven custom apps, POS at five branches, CRM, HR, accounting and stock management.',
+      'Built and run the online stores smartbest.co (website and mobile apps) and 24souk.com.',
+      'Lead the company\u2019s ERPNext platform: seven custom Frappe apps, POS, CRM, HR, accounting and stock.',
       'Built the marketplace integration layer for Amazon.sa, noon, Trendyol and Salla, with automatic billing and a packing app.',
       'Built the marketing stack: a Meta business app with pixel and product catalogue, and campaigns created through the Marketing API with AI-made copy, posters and video in seven languages.',
       'Built B2B websites for the medical and wholesale divisions, with quote requests flowing into the CRM.',

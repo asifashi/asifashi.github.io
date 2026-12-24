@@ -11,8 +11,8 @@ type Project = {
 }
 
 const intros: Record<string, string> = {
-  pos: 'From barcode scan to a ZATCA receipt at five retail branches.',
-  sync: 'Over 6,000 invoices mirrored between two ERPNext systems.',
+  pos: 'From barcode scan to a ZATCA-compliant receipt, with split payments and BNPL.',
+  sync: 'Event-driven sync from one ERPNext system to a mirror system, with retries and no duplicates.',
   market: 'Orders from Amazon, noon, Trendyol, and Salla flow straight into billing and packing.',
   hub: 'An Arabic and English cloud ERP with isolated sites and an AI assistant.',
   msa: 'Saudi address lookup for 800+ business accounts, with a web app and a bulk API.',
