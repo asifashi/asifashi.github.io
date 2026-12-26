@@ -16,9 +16,8 @@ const intros: Record<string, string> = {
   market: 'Orders from Amazon, noon, Trendyol, and Salla flow straight into billing and packing.',
   hub: 'An Arabic and English cloud ERP with isolated sites and an AI assistant.',
   msa: 'Saudi address lookup for 800+ business accounts, with a web app and a bulk API.',
-  fly: 'A bilingual CRM that brings calls, follow-ups, and campaigns together for sales teams.',
+  fly: 'A multi-tenant sales CRM with telecallers, follow-ups, spin-wheel campaigns and prize draws.',
   erp: 'A cloud ERP for Saudi businesses with automated onboarding and a dedicated site for each customer.',
-  salla: 'A storefront prize wheel that issues real coupons through the Salla API.',
 }
 export const appsList: Project[] = apps.map(a => ({
   ...a, intro: intros[a.id] ?? a.line, tags: a.id === 'market' ? ['Python', 'REST APIs', 'Webhooks'] :
@@ -127,7 +126,7 @@ function Websites({ full }: { full: boolean }) {
       </a>)}
     {!full && <a href="/fullstack/#products">
       <div className="web-shot"><ProjectArt id="fly"/></div>
-      <div><h3>Flywheel CRM <ArrowRight size={19}/></h3><p>A bilingual CRM for sales teams, from first call to conversion.</p></div>
+      <div><h3>Sales CRM <ArrowRight size={19}/></h3><p>A multi-tenant CRM for sales teams: leads, follow-ups, telecallers, spin-wheel campaigns and prize draws.</p></div>
     </a>}
   </div>
 }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { StackScene } from './StackScene'
 import {
   ArrowUpRight, Building2, ChartNoAxesCombined, Gift, Layers, MapPinned, MonitorSmartphone,
-  RefreshCw, ShoppingBag, Store, Ticket, Users, Warehouse,
+  RefreshCw, ShoppingBag, Store, Users, Warehouse,
 } from 'lucide-react'
 import { appsList, Details, fullStackProjects } from './Work'
 
@@ -10,7 +10,7 @@ import { appsList, Details, fullStackProjects } from './Work'
 const erpMap = [
   { id: 'pos', title: 'POS Sales Apps', lines: ['Vue 3 · ZATCA'], Icon: MonitorSmartphone, x: 138, y: 74, tone: 'amber' },
   { id: 'sync', title: 'Dual Sync App', lines: ['ERPNext mirror'], Icon: RefreshCw, x: 462, y: 74, tone: 'aqua' },
-  { id: 'hub', title: 'Business Hub', lines: ['Multi-tenant SaaS'], Icon: Building2, x: 86, y: 260, tone: 'aqua' },
+  { id: 'hub', title: 'erppluss', lines: ['Multi-tenant SaaS'], Icon: Building2, x: 86, y: 260, tone: 'aqua' },
   { id: 'market', title: 'Marketplaces', lines: ['Amazon · noon', 'Trendyol · Salla'], Icon: ShoppingBag, x: 514, y: 260, tone: 'amber' },
   { id: 'hr', title: 'HR Apps', lines: ['GOSI · WPS · ZKTeco'], Icon: Users, x: 138, y: 446, tone: 'amber' },
   { id: 'wh', title: 'Warehouse Hub', lines: ['3PL client portal'], Icon: Warehouse, x: 462, y: 446, tone: 'aqua' },
@@ -18,9 +18,9 @@ const erpMap = [
 
 const productMap = [
   { id: 'msa', title: 'MyShortAddress', lines: ['Address lookup'], Icon: MapPinned, x: 138, y: 74, tone: 'amber' },
-  { id: 'fly', title: 'Flywheel', lines: ['Sales CRM'], Icon: ChartNoAxesCombined, x: 462, y: 74, tone: 'aqua' },
+  { id: 'fly', title: 'Sales CRM', lines: ['Leads & campaigns'], Icon: ChartNoAxesCombined, x: 462, y: 74, tone: 'aqua' },
   { id: 'erp', title: 'erppluss', lines: ['Cloud ERP'], Icon: Layers, x: 86, y: 260, tone: 'aqua' },
-  { id: 'salla', title: 'Salla Wheel', lines: ['Store rewards'], Icon: Ticket, x: 514, y: 260, tone: 'amber' },
+  { id: 'market', title: 'Marketplaces', lines: ['Amazon · noon', 'Trendyol · Salla'], Icon: ShoppingBag, x: 514, y: 260, tone: 'amber' },
   { id: 'sb', title: 'SmartBest', lines: ['Electronics store'], Icon: Store, x: 138, y: 446, tone: 'amber' },
   { id: 'souk', title: '24souk', lines: ['Perfume & gifts'], Icon: Gift, x: 462, y: 446, tone: 'aqua' },
 ] as const
@@ -44,7 +44,7 @@ function Traces({ connections, active }: { connections: Connections; active: App
 export function SystemMap({ full }: { full: boolean }) {
   const connections = full ? productMap : erpMap
   const projects = full ? fullStackProjects : appsList
-  const label = full ? 'Explore four software products and two online stores.' : 'ERPNext on Frappe. Explore six connected applications.'
+  const label = full ? 'Explore three SaaS products, marketplace integrations and two online stores.' : 'ERPNext on Frappe. Explore six connected applications.'
   const [active, setActive] = useState<AppKey | null>(null)
   const [opened, setOpened] = useState<AppKey | null>(null)
   const project = opened ? projects.find(app => app.id === opened) : undefined

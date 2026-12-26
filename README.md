@@ -17,7 +17,7 @@ Use Node.js 24 and npm. From the repository root run `npm ci` and `npm run dev`.
 
 - Update the contact links, Frappe apps and work history in [data.ts](src/data.ts). Edit the software engineer projects and experience in [data2.ts](src/data2.ts).
 - [Work.tsx](src/Work.tsx) contains the short project introductions. [ProjectArt.tsx](src/ProjectArt.tsx) draws the illustrative project previews. The storefront and website previews use the actual images in `shots/`.
-- [SystemMap.tsx](src/SystemMap.tsx) connects six ERPNext projects on the main page and four software products and two stores on the software engineer page. Each card opens the corresponding project. The center links to architecture. The layout and motion are in [system-map.css](src/system-map.css).
+- [SystemMap.tsx](src/SystemMap.tsx) connects six ERPNext projects on the main page and three SaaS products, the marketplace integrations and two stores on the software engineer page. Each card opens the corresponding project. The center links to architecture. The layout and motion are in [system-map.css](src/system-map.css).
 - Edit the architecture diagrams and deployment notes in [archData.ts](src/archData.ts).
 - [Intro.tsx](src/Intro.tsx) contains the header, hero and metrics. [styles.css](src/styles.css) defines the themes. The separate intro, sections and responsive styles live alongside it.
 - Edit page metadata in [render.tsx](src/render.tsx). Social cards live in `visuals/`. The [hero notes](visuals/NOTES.md) include the original artwork prompt. Geist and Geist Mono use the [SIL Open Font License](fonts/OFL.txt).

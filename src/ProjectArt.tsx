@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 
 const inks: Record<string, string> = {
   pos: '#ff793d', sync: '#42e4b8', market: '#ff803f',
-  hub: '#af91ff', fly: '#77aeff', salla: '#64f2cb',
+  hub: '#af91ff', erp: '#af91ff', fly: '#77aeff',
   wh: '#4cd3bd', hr: '#ff894c',
 }
 
@@ -76,7 +76,7 @@ function Till({ paint }: { paint: Paint }) {
 }
 
 function Dashboard({ paint }: { paint: Paint }) {
-  return <WindowFrame title="Business Hub" icon="layers" paint={paint}>
+  return <WindowFrame title="erppluss" icon="layers" paint={paint}>
     <rect x="420" y="44" width="102" height="30" rx="8" fill="#111218" stroke={edge} />
     <rect x="472" y="47" width="47" height="24" rx="6" fill="#56477e"/>
     <text x="433" y="64" fill={muted} fontSize="12">LTR</text><text x="484" y="64" fontSize="12">RTL</text>
@@ -98,7 +98,7 @@ function Dashboard({ paint }: { paint: Paint }) {
 }
 
 function Pipeline({ paint }: { paint: Paint }) {
-  return <WindowFrame title="Flywheel CRM" icon="users" paint={paint}>
+  return <WindowFrame title="Sales CRM" icon="users" paint={paint}>
     <rect x="427" y="45" width="95" height="29" rx="7" fill="currentColor"/>
     <text x="474" y="64" textAnchor="middle" fontSize="13" fill="#0b1c37" fontWeight="650">+ New lead</text>
     {['New leads','Follow-up','Won'].map((name,i)=>
@@ -166,26 +166,6 @@ function Channels({ paint }: { paint: Paint }) {
   </>
 }
 
-function Wheel({ paint }: { paint: Paint }) {
-  return <g transform="translate(300 169)">
-    {[160,206,255].map((r,i)=><circle key={r} r={r} fill="none" stroke="currentColor" opacity={.19-i*.055} strokeDasharray={i===1?'2 7':undefined}/>)}
-    <circle cy="9" r="133" fill="#020f10"/>
-    <circle r="132" fill={paint.fill} stroke={paint.rim} strokeWidth="2"/>
-    <circle r="118" fill="#103633" stroke="#ffffff36"/>
-    {Array.from({length:8},(_,i)=>
-      <g key={i} transform={`rotate(${45*i})`}>
-        {!(i%2) && <path d="M0 0-45.16-109.02A118 118 0 0 1 45.16-109.02Z" fill={paint.glass}/>}
-        <circle cy="-125" r="2.2" fill="#9ef4e2"/>
-        <g color={i%2?'#8ef7dd':'#073627'}>
-          <Glyph name={(['ticket','star','gift','bolt'] as const)[i%4]} x={-13} y={-93} size={26}/>
-        </g>
-      </g>)}
-    <circle r="38" fill="#0c2021" stroke="currentColor" strokeWidth="2"/>
-    <Glyph name="bag" x={-16} y={-17} size={32}/>
-    <path d="M-14-137Q-16-143-10-143H10Q16-143 14-137L0-104Z" fill="white" stroke="#ffffff" strokeLinejoin="round"/>
-  </g>
-}
-
 function Warehouse({ paint }: { paint: Paint }) {
   return <WindowFrame title="Warehouse Hub" icon="cube" paint={paint}>
     <text x="520" y="64" textAnchor="end" fill={muted}>Client portal</text>
@@ -239,7 +219,7 @@ export function ProjectArt({ id }: { id: string }) {
   const prefix = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const url = (key: string) => `url(#${prefix}-${key})`
   const paint = { fill: url('panel'), rim: url('edge'), glass: url('glass'), glow: url('glow') }
-  const Art = { pos: Till, hub: Dashboard, fly: Pipeline, sync: Sync, market: Channels, salla: Wheel, wh: Warehouse, hr: People }[id]
+  const Art = { pos: Till, hub: Dashboard, fly: Pipeline, sync: Sync, market: Channels, erp: Dashboard, wh: Warehouse, hr: People }[id]
   if (!Art) return null
   return <svg aria-hidden="true" viewBox="0 0 600 330" width="100%" style={{display:'block', color:inks[id]}} fill="#f4f6fb" fontSize="14" fontFamily="inherit">
     {(id==='market' || id==='sync') && <style>{`

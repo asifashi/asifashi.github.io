@@ -124,8 +124,8 @@ export function Socials() {
   </div>
 }
 
-const erpMetrics = [[Layers3, '7', 'Custom Frappe apps'], [Network, '4', 'Marketplace integrations'], [Cloud, '4', 'SaaS products'], [Briefcase, '6+', 'Years building software']] as const
-const fullMetrics = [[Users, '800+', 'Business accounts'], [Cloud, '4', 'SaaS products'], [ShoppingBag, '2', 'Online stores'], [Blocks, '4', 'Marketplace integrations']] as const
+const erpMetrics = [[Layers3, '7', 'Custom Frappe apps'], [Network, '4', 'Marketplace integrations'], [Cloud, '3', 'SaaS products'], [Briefcase, '6+', 'Years building software']] as const
+const fullMetrics = [[Users, '800+', 'Business accounts'], [Cloud, '3', 'SaaS products'], [ShoppingBag, '2', 'Online stores'], [Blocks, '4', 'Marketplace integrations']] as const
 
 export function Intro({ full }: { full: boolean }) {
   return <section id="top" data-nav="top" aria-label="Introduction">

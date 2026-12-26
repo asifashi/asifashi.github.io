@@ -34,8 +34,8 @@ const sync: ArchSystem = {
   notes: [
     'The till saves the sale and an outbox record together. A worker sends it to the mirror.',
     'Idempotency keys prevent retries from creating a second document.',
-    'Each company maps its accounts and cost centres by number.',
-    'Force-sync and a full log let accountants fix and resend anything themselves.',
+    'Each company maps its accounts and cost centres by account number.',
+    'Failed sends retry automatically from the queue.',
   ],
 }
 
@@ -45,23 +45,23 @@ const market: ArchSystem = {
   tag: 'Webhooks + scheduled pulls',
   summary: 'Orders from four marketplaces become invoices in ERPNext automatically, and the warehouse packs them from a phone.',
   layers: [
-    { title: 'Channels', nodes: [{ t: 'Amazon.sa', s: 'Selling Partner API' }, { t: 'noon' }, { t: 'Trendyol' }, { t: 'Salla', s: 'OAuth app' }] },
+    { title: 'Channels', nodes: [{ t: 'Amazon.sa', s: 'Selling Partner API' }, { t: 'noon' }, { t: 'Trendyol' }, { t: 'Salla', s: 'REST API + webhooks' }] },
     { title: 'Intake', nodes: [{ t: 'Signed webhooks', s: 'HMAC verified' }, { t: 'Scheduled pulls', s: 'catch anything missed' }, { t: 'Encrypted keys', s: 'per channel' }] },
     { title: 'Processing', nodes: [{ t: 'Unique order key', s: 'one order, one invoice' }, { t: 'Auto billing', s: 'invoice + payment' }, { t: 'Returns', s: 'credit note per order' }] },
     { title: 'ERPNext', nodes: [{ t: 'Stock + accounts', s: 'per warehouse' }, { t: 'ZATCA e-invoice', s: 'on every invoice' }] },
-    { title: 'Warehouse', nodes: [{ t: 'Packing app', s: 'photos, missing-item reasons' }, { t: 'Biller alerts', s: 'nothing left unbilled' }] },
+    { title: 'Warehouse', nodes: [{ t: 'Packing app', s: 'photos, missing-item reasons' }, { t: 'Biller alerts', s: 'missing items, changes' }] },
   ],
   notes: [
-    'A unique order key prevents a second invoice if the same order arrives twice.',
-    'Webhooks for speed, scheduled pulls for safety.',
-    'The service encrypts stored keys and checks each webhook signature before processing the order.',
-    'One product catalogue pushed to every channel through their APIs.',
+    'Signed webhooks bring orders in fast; scheduled pulls catch anything a webhook missed.',
+    'A unique order key makes a second invoice impossible, even when the same order arrives twice.',
+    'Every webhook signature is checked before processing, and channel keys are stored encrypted.',
+    'Amazon connects through the Selling Partner API; noon, Trendyol and Salla through their REST APIs.',
   ],
 }
 
 const saas: ArchSystem = {
   id: 'saas',
-  name: 'Business Hub SaaS',
+  name: 'erppluss SaaS',
   tag: 'Multi-tenant ERPNext v16',
   summary: 'Each Saudi business gets a dedicated ERPNext site with an AI assistant. Owners manage stores, plans and add-ons in one console.',
   layers: [
@@ -73,9 +73,9 @@ const saas: ArchSystem = {
   ],
   notes: [
     'Separate databases keep customer records isolated and let me back up or move a single store.',
-    'Sign-up to a ready store in under 2 minutes, built by a background provisioning job.',
-    'Owners access each store through a one-time HMAC-signed link.',
-    'An AI assistant with tool calling drafts sales, purchases and expenses for a person to approve.',
+    'A background job builds each new store, so sign-up never waits on the server.',
+    'Plan gating lives in one has_permission hook, so ERPNext core stays untouched and upgradable.',
+    'The owner console opens any store through a one-time HMAC-signed login link.',
   ],
 }
 
@@ -101,7 +101,7 @@ const msa: ArchSystem = {
 
 const fly: ArchSystem = {
   id: 'fly',
-  name: 'Flywheel CRM',
+  name: 'Sales CRM',
   tag: 'Multi-tenant Next.js app',
   summary: 'Teams share a CRM application. Each request checks the user’s role and company before accessing records.',
   layers: [

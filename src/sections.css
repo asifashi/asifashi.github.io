@@ -55,6 +55,8 @@
 .commerce article { border-top: 1px solid var(--line); padding: 28px 0 }
 .commerce h3 { font-size: 22px; line-height: 1.25 }
 .commerce .alt { color: var(--accent); margin-top: 12px }
+.commerce article:only-child { grid-column: 1/-1 }
+.commerce article:only-child p { max-width: 78ch }
 
 /* Native modal keeps keyboard focus in the project. */
 html:has(dialog[open]) { overflow: hidden }

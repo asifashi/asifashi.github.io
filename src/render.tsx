@@ -8,7 +8,7 @@ export function render(full: boolean, bundle: { file: string; css: string[] }, f
   const role = full ? 'Senior Software Engineer' : person.role
   const title = person.name + ' · ' + role
   const description = full
-    ? 'Software engineering in Riyadh. Explore MyShortAddress, Flywheel CRM, online stores, and the infrastructure behind them.'
+    ? 'Software engineering in Riyadh. Explore MyShortAddress, a multi-tenant sales CRM, the erppluss cloud ERP, online stores and the infrastructure behind them.'
     : 'Asif Muhammed K builds Frappe and ERPNext systems in Riyadh. Explore seven production apps, retail POS, marketplace integrations, and cloud infrastructure.'
   const profile = {
     '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: role,

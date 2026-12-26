@@ -27,7 +27,7 @@ for (const [path, mode, specific, pdf, otherPdf] of pages) {
 
   test(path + ' includes the correct interactive hero', () => {
     const nodes = [...html.matchAll(/<button [^>]*data-app="([^"]+)"[^>]*aria-haspopup="dialog"/g)]
-    const expected = mode === 'erp' ? ['hub', 'hr', 'market', 'pos', 'sync', 'wh'] : ['msa', 'fly', 'erp', 'salla', 'sb', 'souk']
+    const expected = mode === 'erp' ? ['hub', 'hr', 'market', 'pos', 'sync', 'wh'] : ['msa', 'fly', 'erp', 'market', 'sb', 'souk']
     assert.deepEqual(nodes.map(m => m[1]).sort(), expected.sort())
     if (mode === 'erp') {
       assert.match(html, /class="map-core" href="#architecture"/)
